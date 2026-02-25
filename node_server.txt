@@ -1,0 +1,68 @@
+const http = require("http");
+const { json } = require("stream/consumers");
+
+http.createServer(()=>{
+
+})
+
+let users = [
+  { id: 1, name: "madhan" },
+  { id: 2, name: "ravi" },
+];
+
+const server = http.createServer((req, res) => {
+
+    const { method, url } = req;
+
+    res.setHeader("Content-Type", "application/json");
+
+    if (method === "GET" && url === "/api/users") {
+        res.writeHead(200);
+        res.end(JSON.stringify(users));
+    } 
+    
+    else if (method === "GET" && url.startsWith("/api/users/")) {
+        const id = Number(url.split("/")[3]);
+        const user = users.find((u) => u.id === id);
+
+        if (user) {
+            res.writeHead(200);
+            res.end(JSON.stringify(user));
+        } else {
+            res.writeHead(404);
+            res.end(JSON.stringify({ message: "User not found" }));
+        }
+
+    } 
+    
+    else {
+        res.writeHead(404);
+        res.end(JSON.stringify({ message: "Route not found" }));
+    }
+
+
+    
+});
+
+// let users1 = [
+//   { id: 1, name: "madhan" },
+//   { id: 2, name: "ravi" },
+// ];
+
+
+// const server = http.createServer((req, res) => {
+
+//     if(req.method === "GET" && req.url ==="/"){
+//         res.write("<h1>hello I am fro Node js Server</h1>")
+//     }
+
+//     else if(req.method === "GET" && req.url ==="/Home"){
+//         res.write("<h1>Home page</h1>")
+//         res.end(JSON.stringify(users1))
+
+//     }
+// })
+
+server.listen(3000, () => {
+  console.log("server is running...");
+});

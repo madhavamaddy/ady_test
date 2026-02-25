@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="" method="get"></form>
+    <p id="datas"></p>
+    <script>
+       
+       
+
+        fetch("http://localhost:6500/api/users")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok " + response.statusText);
+                }
+                return response.json();
+            })
+            .then(data => {
+                data.map((items,index)=>{
+                    document.getElementById('datas').innerText += `${items.name} ${index}`
+                })
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+            });
+
+           
+
+    </script>
+</body>
+
+</html>

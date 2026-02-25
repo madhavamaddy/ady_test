@@ -1,0 +1,269 @@
+test> use JanDb
+switched to db JanDb
+JanDb> show collections
+data_set
+JanDb> show database
+MongoshInvalidInputError: [COMMON-10001] 'database' is not a valid argument for "show".
+JanDb> show databases
+JanDb        40.00 KiB
+Test_Data    24.00 KiB
+admin        40.00 KiB
+config       72.00 KiB
+expresscrud  96.00 KiB
+local        64.00 KiB
+JanDb> db.data_set.insertMany([{"name":"test1","age":25,"role":"Admin"},{"name":"test2","age":28,"role":"caller"},{"name":"test3","age":20,"role":"junior"},{"name":"test4","age":20,"role":"backend"}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6971c390df40494a0d628ca0'),
+    '1': ObjectId('6971c390df40494a0d628ca1'),
+    '2': ObjectId('6971c390df40494a0d628ca2'),
+    '3': ObjectId('6971c390df40494a0d628ca3')
+  }
+}
+JanDb> db.data_set.find();
+[
+  {
+    _id: ObjectId('696f28bfbc7fba0025628ca0'),
+    Name: 'madhavan',
+    role: 'senior Trrainer'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca0'),
+    name: 'test1',
+    age: 25,
+    role: 'Admin'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca1'),
+    name: 'test2',
+    age: 28,
+    role: 'caller'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca2'),
+    name: 'test3',
+    age: 20,
+    role: 'junior'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca3'),
+    name: 'test4',
+    age: 20,
+    role: 'backend'
+  }
+]
+JanDb> db.data_set.find({"role":"Admin"});
+[
+  {
+    _id: ObjectId('6971c390df40494a0d628ca0'),
+    name: 'test1',
+    age: 25,
+    role: 'Admin'
+  }
+]
+JanDb> db.data_set.insert({"name":"test5","age":25,"role":"caller"});
+DeprecationWarning: Collection.insert() is deprecated. Use insertOne, insertMany, or bulkWrite.
+{
+  acknowledged: true,
+  insertedIds: { '0': ObjectId('6971c415df40494a0d628ca4') }
+}
+JanDb> db.data_set.find();
+[
+  {
+    _id: ObjectId('696f28bfbc7fba0025628ca0'),
+    Name: 'madhavan',
+    role: 'senior Trrainer'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca0'),
+    name: 'test1',
+    age: 25,
+    role: 'Admin'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca1'),
+    name: 'test2',
+    age: 28,
+    role: 'caller'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca2'),
+    name: 'test3',
+    age: 20,
+    role: 'junior'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca3'),
+    name: 'test4',
+    age: 20,
+    role: 'backend'
+  },
+  {
+    _id: ObjectId('6971c415df40494a0d628ca4'),
+    name: 'test5',
+    age: 25,
+    role: 'caller'
+  }
+]
+JanDb> db.data_set.find({"role":"caller"});
+[
+  {
+    _id: ObjectId('6971c390df40494a0d628ca1'),
+    name: 'test2',
+    age: 28,
+    role: 'caller'
+  },
+  {
+    _id: ObjectId('6971c415df40494a0d628ca4'),
+    name: 'test5',
+    age: 25,
+    role: 'caller'
+  }
+]
+JanDb> db.data_set.find({age:20});
+[
+  {
+    _id: ObjectId('6971c390df40494a0d628ca2'),
+    name: 'test3',
+    age: 20,
+    role: 'junior'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca3'),
+    name: 'test4',
+    age: 20,
+    role: 'backend'
+  }
+]
+JanDb> db.data_set.find("age":{$gt:{age:20}});
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:22)
+
+> 1 | db.data_set.find("age":{$gt:{age:20}});
+    |                       ^
+  2 |
+
+JanDb> db.data_set.find("age",{$gt:{age:20}});
+MongoInvalidArgumentError: Query filter must be a plain object or ObjectId
+JanDb> db.data_set.find("age":{$gt{age:20}});
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:22)
+
+> 1 | db.data_set.find("age":{$gt{age:20}});
+    |                       ^
+  2 |
+
+JanDb> db.data_set.find("age":{$gt:20});
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:22)
+
+> 1 | db.data_set.find("age":{$gt:20});
+    |                       ^
+  2 |
+
+JanDb> db.data_set.find({"age":{$gt:20}});
+[
+  {
+    _id: ObjectId('6971c390df40494a0d628ca0'),
+    name: 'test1',
+    age: 25,
+    role: 'Admin'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca1'),
+    name: 'test2',
+    age: 28,
+    role: 'caller'
+  },
+  {
+    _id: ObjectId('6971c415df40494a0d628ca4'),
+    name: 'test5',
+    age: 25,
+    role: 'caller'
+  }
+]
+JanDb> db.data_set.find({"age":{$lt:20}});
+
+JanDb> db.data_set.find({"age":{$lt:25}});
+[
+  {
+    _id: ObjectId('6971c390df40494a0d628ca2'),
+    name: 'test3',
+    age: 20,
+    role: 'junior'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca3'),
+    name: 'test4',
+    age: 20,
+    role: 'backend'
+  }
+]
+JanDb> db.data_set.find({"age":{$lt:25}},{"role":"caller");
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:50)
+
+> 1 | db.data_set.find({"age":{$lt:25}},{"role":"caller");
+    |                                                   ^
+  2 |
+
+JanDb> db.data_set.find({"age":{$lt:25}},{"role":"caller"});
+[
+  { _id: ObjectId('6971c390df40494a0d628ca2'), role: 'caller' },
+  { _id: ObjectId('6971c390df40494a0d628ca3'), role: 'caller' }
+]
+JanDb> db.data_set.find({$or:{"age":{$lt:25}},{"role":"caller"}});
+Uncaught:
+SyntaxError: Unexpected token (1:39)
+
+> 1 | db.data_set.find({$or:{"age":{$lt:25}},{"role":"caller"}});
+    |                                        ^
+  2 |
+
+JanDb> db.data_set.find({$or:{{"age":{$lt:25}},{"role":"caller"}}});
+Uncaught:
+SyntaxError: Unexpected token (1:23)
+
+> 1 | db.data_set.find({$or:{{"age":{$lt:25}},{"role":"caller"}}});
+    |                        ^
+  2 |
+
+JanDb> db.data_set.find({$or:[{"age":{$lt:25}},{"role":"caller"}]});
+[
+  {
+    _id: ObjectId('6971c390df40494a0d628ca1'),
+    name: 'test2',
+    age: 28,
+    role: 'caller'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca2'),
+    name: 'test3',
+    age: 20,
+    role: 'junior'
+  },
+  {
+    _id: ObjectId('6971c390df40494a0d628ca3'),
+    name: 'test4',
+    age: 20,
+    role: 'backend'
+  },
+  {
+    _id: ObjectId('6971c415df40494a0d628ca4'),
+    name: 'test5',
+    age: 25,
+    role: 'caller'
+  }
+]
+JanDb> db.data_set.updateOne({"name":"test4"},{$set:{"age":32}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+JanDb> db.data_set.deleteOne({"name":"test5"});
+{ acknowledged: true, deletedCount: 1 }
+JanDb>
